@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maths Gura - Oshada Ekanayake</title>
+  <style>
+    :root {
+      --bg: #050b16;
+      --surface: #0b1426;
+      --surface-2: #0f1b33;
+      --surface-3: #132342;
+      --border: #1e3358;
+      --border-bright: #3b82f6;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #3b82f6;
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --red: #f87171;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: #071020;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--surface-3);
+      border: 1px solid var(--border-bright);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background-color: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-2);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .tab-panel {
+      display: none;
+      contain: layout style;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-2);
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .pill {
+      background-color: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .pill.active {
+      background-color: var(--accent-2);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    /* Home Grid */
+    .hero {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 20px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Two Profile Detail Boxes under Welcome */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .profiles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .profile-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 480px) {
+      .profile-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .profile-socials {
+        justify-content: center;
+      }
+    }
+
+    .profile-photo {
+      width: 96px;
+      height: 96px;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      background-color: var(--surface-3);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .profile-role {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .profile-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .profile-meta strong {
+      color: var(--text);
+    }
+
+    .profile-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .social-link {
+      display: inline-block;
+      background-color: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .social-link:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .tool-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .tool-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .tool-card h3 {
+      font-size: 16px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .tool-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Layout helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Graph Section */
+    .canvas-wrap {
+      position: relative;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #graphCanvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+      cursor: crosshair;
+    }
+
+    .graph-tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      background-color: #0f1b33;
+      border: 1px solid var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 4px 8px;
+      border-radius: 6px;
+      display: none;
+      transform: translate3d(0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .feature-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature-row:last-child {
+      border-bottom: none;
+    }
+
+    .feature-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .feature-value {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background-color: var(--surface-3);
+      color: var(--accent);
+    }
+
+    td.root-cell {
+      background-color: rgba(52, 211, 153, 0.16);
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    td.yint-cell {
+      background-color: rgba(251, 191, 36, 0.14);
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* Sets Venn */
+    .op-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .op-btn {
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .op-btn.active {
+      background-color: var(--accent-2);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .venn-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .set-result-box {
+      background-color: rgba(52, 211, 153, 0.12);
+      border: 1px solid var(--green);
+      border-radius: 9px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 15px;
+      margin: 12px 0;
+    }
+
+    .set-detail-pre {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    .tip-box {
+      background-color: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Volumes */
+    .solid-sketch-panel {
+      display: none;
+      margin-top: 14px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .solid-sketch-panel.visible {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .solid-sketch-panel.visible {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .solid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .solid-card {
+      background-color: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .solid-card h3 {
+      font-size: 16px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .formula-line {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .formula-line span {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    /* Formulas */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .f-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .f-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .f-badge {
+      background-color: var(--surface-3);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .copy-btn {
+      background-color: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .f-expr {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      margin: 10px 0 8px;
+      color: #fff;
+    }
+
+    /* Calculator */
+    .calc-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .calc-screen {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: right;
+      margin-bottom: 12px;
+      min-height: 82px;
+    }
+
+    .calc-expr {
+      font-size: 13px;
+      color: var(--text-muted);
+      min-height: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+    }
+
+    .calc-out {
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+    }
+
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .ckey {
+      background-color: var(--surface-2);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ckey:hover {
+      border-color: var(--accent);
+    }
+
+    .ckey.fn {
+      color: var(--accent);
+      background-color: var(--surface-3);
+    }
+
+    .ckey.ac {
+      color: var(--red);
+      background-color: #2b141c;
+      border-color: #5c2231;
+    }
+
+    .ckey.eq {
+      background-color: var(--accent-2);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .ckey.span-2 {
+      grid-column: span 2;
+    }
+
+    .history-list {
+      margin-top: 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+
+    .hist-item {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .hist-item:hover {
+      background-color: var(--surface-2);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 20px 16px 32px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <!-- MG Logo Photo (replace src with your 1:1 logo photo path) -->
+        <div class="brand-badge">
+          <img src="images/logo.png" alt="MG Logo" />
+        </div>
+        <div>
+          <div class="brand-title">Maths Gura - Oshada Ekanayake</div>
+          <div class="brand-sub">O/L Mathematics Interactive Study Hub</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="tab-btn active" data-tab="home">Home</button>
+        <button class="tab-btn" data-tab="graph">Graph</button>
+        <button class="tab-btn" data-tab="sets">Sets</button>
+        <button class="tab-btn" data-tab="volumes">Volumes</button>
+        <button class="tab-btn" data-tab="formulas">Formulas</button>
+        <button class="tab-btn" data-tab="calculator">Calculator</button>
+        <button class="tab-btn" data-tab="info">Info</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME TAB -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <h1>Welcome to <span>Maths Gura</span></h1>
+        <p>O/L Mathematics lesson tools by <strong>Oshada Ekanayake</strong> — fast, clean, and offline-ready. Pick any lesson tab below to start practicing.</p>
+        <button class="btn-primary" onclick="switchTab('graph')">Start Graphing</button>
+      </div>
+
+      <!-- TWO PROFILE DETAILS BOXES -->
+      <div class="profiles-grid">
+        <!-- Profile 1: Oshada Ekanayake -->
+        <div class="profile-card">
+          <img class="profile-photo" src="images/oshada.jpg" alt="Oshada Ekanayake" />
+          <div class="profile-info">
+            <div class="profile-name">Oshada Ekanayake</div>
+            <div class="profile-role">O/L Mathematics Teacher</div>
+            <div class="profile-meta"><strong>Phone:</strong> 07X XXX XXXX</div>
+            <div class="profile-meta"><strong>Address:</strong> Your Address Here, Sri Lanka</div>
+            <div class="profile-socials">
+              <a class="social-link" href="https://facebook.com/yourpage" target="_blank" rel="noopener">Facebook</a>
+              <a class="social-link" href="https://youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube</a>
+              <a class="social-link" href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile 2: Dumidu Lakshan -->
+        <div class="profile-card">
+          <img class="profile-photo" src="images/dumidu.jpg" alt="Dumidu Lakshan" />
+          <div class="profile-info">
+            <div class="profile-name">Dumidu Lakshan</div>
+            <div class="profile-role">Digital Creator & Designer</div>
+            <div class="profile-meta"><strong>Phone:</strong> 07X XXX XXXX</div>
+            <div class="profile-meta"><strong>Address:</strong> Your Address Here, Sri Lanka</div>
+            <div class="profile-socials">
+              <a class="social-link" href="https://facebook.com/DuMiduLz" target="_blank" rel="noopener">Facebook</a>
+              <a class="social-link" href="https://youtube.com/@DuMiduLz" target="_blank" rel="noopener">YouTube</a>
+              <a class="social-link" href="https://instagram.com/dumidulz" target="_blank" rel="noopener">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-grid">
+        <div class="tool-card" onclick="switchTab('graph')">
+          <h3>Interactive Graph</h3>
+          <p>Plot equations, inspect roots, y-intercept, turning points, and x/y value tables.</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('sets')">
+          <h3>Sets & Venn Diagram</h3>
+          <p>Visualize 14 set operations including De Morgan's Laws with instant shaded diagrams.</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('volumes')">
+          <h3>Volumes & Surface Area</h3>
+          <p>All 8 main 3D solid formulas in Sinhala & English with an instant calculator.</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('formulas')">
+          <h3>Formula Bank</h3>
+          <p>Quick-filter Algebra, Graphs, Sets, Geometry, Trigonometry, and Commercial maths.</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('calculator')">
+          <h3>Scientific Calculator</h3>
+          <p>DEG/RAD toggle, trig, logs, powers, roots, keyboard support, and history.</p>
+        </div>
+        <div class="tool-card" onclick="switchTab('info')">
+          <h3>About & Tips</h3>
+          <p>Study tips for O/L Mathematics and platform details.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAPH TAB -->
+    <section id="tab-graph" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Interactive Graph Drawer</h2>
+        <p class="card-desc">Enter a formula (like <code>x^2 - 4</code> or <code>2x + 1</code>) to draw the graph, find roots, and build the x/y value table.</p>
+        <div class="row">
+          <div style="flex: 2; min-width: 190px;">
+            <label class="label">y =</label>
+            <input type="text" id="graphExpr" value="x^2 - 4" />
+          </div>
+          <div style="width: 85px;">
+            <label class="label">x min</label>
+            <input type="number" id="xMin" value="-4" />
+          </div>
+          <div style="width: 85px;">
+            <label class="label">x max</label>
+            <input type="number" id="xMax" value="4" />
+          </div>
+          <div style="width: 85px;">
+            <label class="label">Step</label>
+            <input type="number" id="xStep" value="1" step="0.5" min="0.25" />
+          </div>
+          <button class="btn-primary" id="drawGraphBtn">Draw Graph</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;" id="graphPresets">
+          <button class="pill active" data-expr="x^2 - 4">y = x² - 4</button>
+          <button class="pill" data-expr="x^2 - 2x - 3">y = x² - 2x - 3</button>
+          <button class="pill" data-expr="-x^2 + 4">y = -x² + 4</button>
+          <button class="pill" data-expr="2x + 1">y = 2x + 1</button>
+          <button class="pill" data-expr="x^2 + 2x + 1">y = x² + 2x + 1</button>
+          <button class="pill" data-expr="x^2 + 2">y = x² + 2</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px;">
+            <span id="graphTitleBadge" style="color:var(--accent); font-family:monospace; font-weight:700;">y = x^2 - 4</span>
+            <span style="color:var(--text-muted);">Move mouse over graph to inspect (x, y)</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="graphCanvas"></canvas>
+            <div class="graph-tooltip" id="graphTooltip"></div>
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:#38bdf8;"></i>Curve</span>
+            <span><i class="dot" style="background:#34d399;"></i>Roots (y = 0)</span>
+            <span><i class="dot" style="background:#fbbf24;"></i>Y-intercept</span>
+            <span><i class="dot" style="background:#93c5fd;"></i>Table points</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 class="card-title" style="font-size:16px;">Key Graph Features</h3>
+            <div class="feature-row">
+              <div class="feature-label">Roots (x-intercepts)</div>
+              <div class="feature-value" id="featRoots">-</div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-label">Y-intercept (x = 0)</div>
+              <div class="feature-value" id="featYint">-</div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-label">Turning Point (in range)</div>
+              <div class="feature-value" id="featTurn">-</div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-label">Number of Roots</div>
+              <div class="feature-value" id="featRootCount">-</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="font-size:15px;">O/L Quick Guide</h3>
+            <ul style="padding-left:18px; font-size:13px; color:var(--text-muted); line-height:1.7;">
+              <li><strong>Roots</strong> are where the graph crosses the x-axis (y = 0).</li>
+              <li>Touching the x-axis once means <strong>1 repeated root</strong>.</li>
+              <li>Never crossing the x-axis means <strong>no real roots</strong>.</li>
+              <li>Supports <code>x^2</code>, <code>2x</code>, <code>3(x - 1)</code>, <code>-x^2</code>, <code>x^3 - x</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <h3 class="card-title" style="font-size:16px; margin:0;">Value Table (x, y)</h3>
+          <span style="font-size:12px; color:var(--green);">Green columns = roots (y = 0)</span>
+        </div>
+        <div class="table-wrap" id="graphTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- SETS TAB -->
+    <section id="tab-sets" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Sets & Venn Diagram Helper</h2>
+        <p class="card-desc">Enter comma-separated elements. Click any set operation to view the shaded Venn diagram, explanation, and final set.</p>
+        <div class="row">
+          <div style="flex:1; min-width:170px;">
+            <label class="label">Universal Set (ε)</label>
+            <input type="text" id="setU" value="1, 2, 3, 4, 5, 6, 7, 8, 9, 10" />
+          </div>
+          <div style="flex:1; min-width:150px;">
+            <label class="label">Set A</label>
+            <input type="text" id="setA" value="1, 2, 3, 4, 5" />
+          </div>
+          <div style="flex:1; min-width:150px;">
+            <label class="label">Set B</label>
+            <input type="text" id="setB" value="4, 5, 6, 7, 8" />
+          </div>
+          <button class="btn-primary" id="updateSetsBtn">Update Sets</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;" id="setPresets">
+          <button class="pill active" data-u="1,2,3,4,5,6,7,8,9,10" data-a="1,2,3,4,5" data-b="4,5,6,7,8">Overlapping Sets</button>
+          <button class="pill" data-u="1,2,3,4,5,6,7,8,9,10" data-a="1,2,3" data-b="6,7,8">Disjoint Sets</button>
+          <button class="pill" data-u="1,2,3,4,5,6,7,8,9,10" data-a="1,2,3,4,5,6" data-b="2,3,4">Subset (B ⊂ A)</button>
+          <button class="pill" data-u="a,b,c,d,e,f,g,h" data-a="a,b,c,d" data-b="c,d,e,f">Letters (a–h)</button>
+        </div>
+      </div>
+
+      <div class="op-grid" id="setOpsGrid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span id="vennBadge" style="color:var(--accent); font-weight:700;">(A ∪ B)'</span>
+            <span id="vennCount" style="color:var(--text-muted); font-family:monospace; font-size:13px;">n((A ∪ B)') = 2</span>
+          </div>
+          <div class="venn-box">
+            <svg id="vennSvg" viewBox="0 0 420 260" width="100%" style="max-width:440px;">
+              <defs>
+                <clipPath id="clipA"><circle cx="165" cy="135" r="78"/></clipPath>
+                <clipPath id="clipB"><circle cx="255" cy="135" r="78"/></clipPath>
+              </defs>
+              <rect id="regOutside" x="10" y="15" width="400" height="230" rx="14" fill="#0b1426" stroke="#1e3358" stroke-width="2"/>
+              <circle id="regAOnly" cx="165" cy="135" r="78" fill="#071020"/>
+              <circle id="regBOnly" cx="255" cy="135" r="78" fill="#071020"/>
+              <circle id="regAB" cx="255" cy="135" r="78" clip-path="url(#clipA)" fill="#071020"/>
+              <circle cx="165" cy="135" r="78" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+              <circle cx="255" cy="135" r="78" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="24" y="38" fill="#94a3b8" font-size="16" font-weight="700">ε</text>
+              <text x="130" y="48" fill="#fff" font-size="17" font-weight="700">A</text>
+              <text x="280" y="48" fill="#fff" font-size="17" font-weight="700">B</text>
+              <text id="txtAOnly" x="132" y="138" text-anchor="middle" fill="#fff" font-size="13" font-weight="600"></text>
+              <text id="txtAB" x="210" y="138" text-anchor="middle" fill="#fff" font-size="13" font-weight="600"></text>
+              <text id="txtBOnly" x="288" y="138" text-anchor="middle" fill="#fff" font-size="13" font-weight="600"></text>
+              <text id="txtOutside" x="210" y="232" text-anchor="middle" fill="#94a3b8" font-size="12"></text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="setLawTag" style="font-size:11px; font-weight:700; color:var(--accent); letter-spacing:0.6px; text-transform:uppercase; margin-bottom:4px;">DE MORGAN'S LAW</div>
+          <h3 id="setExpTitle" style="font-size:18px; margin-bottom:6px;">(A ∪ B)' — Neither A nor B</h3>
+          <p id="setExpDesc" style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;"></p>
+          <div class="set-detail-pre" id="setDetailPre"></div>
+          <div class="set-result-box" id="setResultBox"></div>
+          <div class="tip-box" id="setTipBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLUMES TAB -->
+    <section id="tab-volumes" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">ඝන වස්තු — පරිමාව සහ පෘෂ්ඨ වර්ගඵලය (Volumes & Surface Areas)</h2>
+        <p class="card-desc">ප්‍රධාන ඝන වස්තු 8 හි පරිමාව (Volume) සහ මුළු පෘෂ්ඨ වර්ගඵලය (Total Surface Area) සොයන සූත්‍ර. <strong>Calculate</strong> click කළාම විතරක් අදාළ ඝන වස්තුවේ sketch එක පෙන්වයි.</p>
+        <div class="row" style="margin-bottom:12px;">
+          <div style="min-width:210px; flex:1;">
+            <label class="label">Select Solid (ඝන වස්තුව)</label>
+            <select id="solidSelect"></select>
+          </div>
+          <div id="solidInputs" class="row" style="flex:2;"></div>
+          <button class="btn-primary" id="calcSolidBtn">Calculate</button>
+        </div>
+
+        <!-- Sketch appears ONLY after clicking Calculate -->
+        <div class="solid-sketch-panel" id="solidSketchPanel">
+          <div style="text-align:center;">
+            <svg id="solidSketchSvg" viewBox="0 0 240 170" width="100%" style="max-width:240px;"></svg>
+          </div>
+          <div>
+            <div id="solidSketchTitle" style="font-size:16px; font-weight:700; color:var(--accent); margin-bottom:6px;"></div>
+            <div class="set-result-box" id="solidResult" style="margin:0 0 8px;"></div>
+            <div id="solidDimsSummary" style="font-size:13px; color:var(--text-muted); font-family:monospace;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="solid-grid" id="solidCardsGrid"></div>
+    </section>
+
+    <!-- FORMULAS TAB -->
+    <section id="tab-formulas" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Formula Bank</h2>
+        <p class="card-desc">Filter by lesson topic and click <strong>Copy</strong> to copy any formula.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;" id="formulaFilters">
+          <button class="pill active" data-cat="All">All</button>
+          <button class="pill" data-cat="Algebra">Algebra</button>
+          <button class="pill" data-cat="Graphs">Graphs</button>
+          <button class="pill" data-cat="Sets">Sets</button>
+          <button class="pill" data-cat="Geometry">Geometry</button>
+          <button class="pill" data-cat="Trigonometry">Trigonometry</button>
+          <button class="pill" data-cat="Commercial">Commercial</button>
+        </div>
+      </div>
+      <div class="formula-grid" id="formulaGrid"></div>
+    </section>
+
+    <!-- CALCULATOR TAB -->
+    <section id="tab-calculator" class="tab-panel">
+      <div class="card calc-wrap">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 class="card-title" style="margin:0;">Scientific Calculator</h2>
+          <button class="pill active" id="degRadBtn">DEG</button>
+        </div>
+        <div class="calc-screen">
+          <div class="calc-expr" id="calcExpr">0</div>
+          <div class="calc-out" id="calcOut">0</div>
+        </div>
+        <div class="calc-keys" id="calcKeys">
+          <button class="ckey fn" data-val="sin(">sin</button>
+          <button class="ckey fn" data-val="cos(">cos</button>
+          <button class="ckey fn" data-val="tan(">tan</button>
+          <button class="ckey fn" data-val="log(">log</button>
+          <button class="ckey fn" data-val="ln(">ln</button>
+
+          <button class="ckey fn" data-val="sqrt(">√</button>
+          <button class="ckey fn" data-val="^">xʸ</button>
+          <button class="ckey fn" data-val="(">(</button>
+          <button class="ckey fn" data-val=")">)</button>
+          <button class="ckey fn" data-val="π">π</button>
+
+          <button class="ckey ac" data-action="ac">AC</button>
+          <button class="ckey fn" data-action="del">⌫</button>
+          <button class="ckey fn" data-val="%">%</button>
+          <button class="ckey fn" data-val="e">e</button>
+          <button class="ckey fn" data-val="/">÷</button>
+
+          <button class="ckey" data-val="7">7</button>
+          <button class="ckey" data-val="8">8</button>
+          <button class="ckey" data-val="9">9</button>
+          <button class="ckey fn" data-val="^2">x²</button>
+          <button class="ckey fn" data-val="*">×</button>
+
+          <button class="ckey" data-val="4">4</button>
+          <button class="ckey" data-val="5">5</button>
+          <button class="ckey" data-val="6">6</button>
+          <button class="ckey fn" data-val="abs(">|x|</button>
+          <button class="ckey fn" data-val="-">−</button>
+
+          <button class="ckey" data-val="1">1</button>
+          <button class="ckey" data-val="2">2</button>
+          <button class="ckey" data-val="3">3</button>
+          <button class="ckey fn" data-action="fact">n!</button>
+          <button class="ckey fn" data-val="+">+</button>
+
+          <button class="ckey span-2" data-val="0">0</button>
+          <button class="ckey" data-val=".">.</button>
+          <button class="ckey fn" data-action="ans">ANS</button>
+          <button class="ckey eq" data-action="eq">=</button>
+        </div>
+        <div class="history-list" id="calcHistory"></div>
+      </div>
+    </section>
+
+    <!-- INFO TAB -->
+    <section id="tab-info" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">About Maths Gura - Oshada Ekanayake</h2>
+        <p class="card-desc">A fast, lightweight, single-file O/L Mathematics learning web application built purely with HTML, CSS, and vanilla JavaScript.</p>
+        <div class="tip-box" style="margin-bottom:12px;">
+          <strong>O/L Exam Tips:</strong> Always show intermediate steps clearly, double-check graph roots and turning points from your value table, and memorize the Volume & Surface Area formulas for Cylinders, Cones, Spheres, and Pyramids.
+        </div>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          Works completely offline in any modern browser. Designed with care by <strong>DuMidu Lz / Dumidu Lakshan</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Maths Gura - Oshada Ekanayake • Ultra-Fast Offline Edition • Designed by DuMidu Lz
+  </footer>
+
+  <script>
+    // --- TAB NAVIGATION ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    function switchTab(id) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+      if (id === 'graph') requestAnimationFrame(renderGraph);
+    }
+    document.getElementById('navTabs').addEventListener('click', (e) => {
+      if (e.target.matches('.tab-btn')) switchTab(e.target.dataset.tab);
+    });
+
+    // --- GRAPH MODULE (Offscreen Cache & rAF Tooltip) ---
+    const canvas = document.getElementById('graphCanvas');
+    const ctx = canvas.getContext('2d');
+    const tooltip = document.getElementById('graphTooltip');
+    const graphCache = document.createElement('canvas');
+    const cacheCtx = graphCache.getContext('2d');
+    let gState = { fn: null, xMin: -4, xMax: 4, yMin: -6, yMax: 14, pad: 40, w: 600, h: 360 };
+    let rafPending = false, lastMouse = null;
+
+    function compileExpr(raw) {
+      let s = raw.trim().toLowerCase()
+        .replace(/²/g, '^2').replace(/³/g, '^3').replace(/−/g, '-')
+        .replace(/(\d)(x|\()/g, '$1*$2')
+        .replace(/(x|\))(\d)/g, '$1*$2')
+        .replace(/\)\(/g, ')*(')
+        .replace(/\^/g, '**');
+      return new Function('x', `try { return (${s}); } catch(e) { return NaN; }`);
+    }
+
+    function mapX(x) {
+      return gState.pad + ((x - gState.xMin) / (gState.xMax - gState.xMin)) * (gState.w - gState.pad * 2);
+    }
+    function mapY(y) {
+      return gState.h - gState.pad - ((y - gState.yMin) / (gState.yMax - gState.yMin)) * (gState.h - gState.pad * 2);
+    }
+
+    function renderGraph() {
+      const exprRaw = document.getElementById('graphExpr').value || 'x^2 - 4';
+      const xMin = parseFloat(document.getElementById('xMin').value);
+      const xMax = parseFloat(document.getElementById('xMax').value);
+      const step = Math.max(0.25, parseFloat(document.getElementById('xStep').value) || 1);
+      if (isNaN(xMin) || isNaN(xMax) || xMax <= xMin) return;
+
+      const fn = compileExpr(exprRaw);
+      document.getElementById('graphTitleBadge').textContent = 'y = ' + exprRaw;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(300, Math.floor(rect.width));
+      const h = 360;
+      canvas.width = graphCache.width = w;
+      canvas.height = graphCache.height = h;
+
+      let yMin = Infinity, yMax = -Infinity;
+      const samples = 220;
+      const pts = [];
+      for (let i = 0; i <= samples; i++) {
+        const x = xMin + (i / samples) * (xMax - xMin);
+        const y = fn(x);
+        if (isFinite(y)) {
+          pts.push({ x, y });
+          if (y < yMin) yMin = y;
+          if (y > yMax) yMax = y;
+        }
+      }
+      if (!isFinite(yMin) || !isFinite(yMax)) { yMin = -5; yMax = 5; }
+      if (yMin === yMax) { yMin -= 5; yMax += 5; }
+      const yPad = (yMax - yMin) * 0.14;
+      yMin = Math.min(yMin - yPad, -1);
+      yMax = Math.max(yMax + yPad, 1);
+
+      gState = { fn, xMin, xMax, yMin, yMax, pad: 40, w, h };
+
+      cacheCtx.fillStyle = '#050b16';
+      cacheCtx.fillRect(0, 0, w, h);
+
+      cacheCtx.strokeStyle = '#132342';
+      cacheCtx.lineWidth = 1;
+      cacheCtx.font = '11px monospace';
+      cacheCtx.fillStyle = '#64748b';
+      const xStepGrid = Math.max(1, Math.ceil((xMax - xMin) / 10));
+      for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx += xStepGrid) {
+        const px = mapX(gx);
+        cacheCtx.beginPath(); cacheCtx.moveTo(px, gState.pad); cacheCtx.lineTo(px, h - gState.pad); cacheCtx.stroke();
+        cacheCtx.fillText(gx, px - 4, h - gState.pad + 16);
+      }
+      const yRange = yMax - yMin;
+      const yStepGrid = Math.max(1, Math.ceil(yRange / 8));
+      for (let gy = Math.ceil(yMin / yStepGrid) * yStepGrid; gy <= yMax; gy += yStepGrid) {
+        const py = mapY(gy);
+        cacheCtx.beginPath(); cacheCtx.moveTo(gState.pad, py); cacheCtx.lineTo(w - gState.pad, py); cacheCtx.stroke();
+        cacheCtx.fillText(gy.toFixed(0), 8, py + 4);
+      }
+
+      cacheCtx.strokeStyle = '#475569';
+      cacheCtx.lineWidth = 1.5;
+      if (yMin <= 0 && yMax >= 0) {
+        const y0 = mapY(0);
+        cacheCtx.beginPath(); cacheCtx.moveTo(gState.pad, y0); cacheCtx.lineTo(w - gState.pad, y0); cacheCtx.stroke();
+      }
+      if (xMin <= 0 && xMax >= 0) {
+        const x0 = mapX(0);
+        cacheCtx.beginPath(); cacheCtx.moveTo(x0, gState.pad); cacheCtx.lineTo(x0, h - gState.pad); cacheCtx.stroke();
+      }
+
+      cacheCtx.strokeStyle = '#38bdf8';
+      cacheCtx.lineWidth = 2.5;
+      cacheCtx.beginPath();
+      pts.forEach((p, idx) => {
+        const px = mapX(p.x), py = mapY(p.y);
+        if (idx === 0) cacheCtx.moveTo(px, py); else cacheCtx.lineTo(px, py);
+      });
+      cacheCtx.stroke();
+
+      const roots = [];
+      let prev = null;
+      for (const p of pts) {
+        if (prev && prev.y * p.y <= 0 && Math.abs(p.y - prev.y) < 1e4) {
+          const rx = prev.x - prev.y * ((p.x - prev.x) / (p.y - prev.y || 1));
+          if (!roots.some(r => Math.abs(r - rx) < 0.08)) roots.push(rx);
+        }
+        prev = p;
+      }
+
+      let minP = pts[0], maxP = pts[0];
+      for (const p of pts) {
+        if (p.y < minP.y) minP = p;
+        if (p.y > maxP.y) maxP = p;
+      }
+
+      const rowsX = [], rowsY = [];
+      for (let x = xMin; x <= xMax + 1e-6; x += step) {
+        const rx = Math.round(x * 100) / 100;
+        const ry = Math.round(fn(rx) * 100) / 100;
+        rowsX.push(rx); rowsY.push(ry);
+        if (isFinite(ry)) {
+          cacheCtx.fillStyle = ry === 0 ? '#34d399' : rx === 0 ? '#fbbf24' : '#93c5fd';
+          cacheCtx.beginPath(); cacheCtx.arc(mapX(rx), mapY(ry), ry === 0 || rx === 0 ? 5.5 : 4, 0, Math.PI * 2); cacheCtx.fill();
+        }
+      }
+
+      roots.forEach(r => {
+        cacheCtx.fillStyle = '#34d399';
+        cacheCtx.beginPath(); cacheCtx.arc(mapX(r), mapY(0), 5.5, 0, Math.PI * 2); cacheCtx.fill();
+      });
+
+      ctx.drawImage(graphCache, 0, 0);
+
+      document.getElementById('featRoots').textContent = roots.length ? roots.map(r => 'x = ' + (Math.round(r * 100) / 100)).join(', ') : 'None in range';
+      const yInt = fn(0);
+      document.getElementById('featYint').textContent = isFinite(yInt) ? `(0, ${Math.round(yInt * 100) / 100})` : 'N/A';
+      document.getElementById('featTurn').textContent = (minP.x > xMin && minP.x < xMax) ? `Min (${minP.x.toFixed(1)}, ${minP.y.toFixed(1)})` : (maxP.x > xMin && maxP.x < xMax) ? `Max (${maxP.x.toFixed(1)}, ${maxP.y.toFixed(1)})` : 'At edge';
+      document.getElementById('featRootCount').textContent = roots.length === 0 ? 'No real roots' : roots.length === 1 ? '1 real root' : `${roots.length} real roots`;
+
+      let tbl = '<table><tr><th>x</th>' + rowsX.map(x => `<th>${x}</th>`).join('') + '</tr><tr><th>y</th>' + rowsY.map((y, i) => {
+        const cls = y === 0 ? 'root-cell' : rowsX[i] === 0 ? 'yint-cell' : '';
+        return `<td class="${cls}">${isFinite(y) ? y : 'Err'}</td>`;
+      }).join('') + '</tr></table>';
+      document.getElementById('graphTableWrap').innerHTML = tbl;
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      lastMouse = e;
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        if (!gState.fn || !lastMouse) return;
+        const rect = canvas.getBoundingClientRect();
+        const mx = lastMouse.clientX - rect.left;
+        const x = gState.xMin + ((mx - gState.pad) / (gState.w - gState.pad * 2)) * (gState.xMax - gState.xMin);
+        if (x < gState.xMin || x > gState.xMax) { tooltip.style.display = 'none'; ctx.drawImage(graphCache, 0, 0); return; }
+        const y = gState.fn(x);
+        ctx.drawImage(graphCache, 0, 0);
+        if (!isFinite(y)) return;
+        const px = mapX(x), py = mapY(y);
+        ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+        ctx.beginPath(); ctx.moveTo(px, gState.pad); ctx.lineTo(px, gState.h - gState.pad); ctx.stroke();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        tooltip.style.display = 'block';
+        tooltip.textContent = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
+        tooltip.style.transform = `translate3d(${Math.min(gState.w - 110, px + 10)}px, ${Math.max(10, py - 28)}px, 0)`;
+      });
+    });
+    canvas.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; ctx.drawImage(graphCache, 0, 0); });
+    document.getElementById('drawGraphBtn').addEventListener('click', renderGraph);
+    document.getElementById('graphPresets').addEventListener('click', (e) => {
+      if (!e.target.matches('.pill')) return;
+      document.querySelectorAll('#graphPresets .pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      document.getElementById('graphExpr').value = e.target.dataset.expr;
+      renderGraph();
+    });
+
+    // --- SETS MODULE ---
+    const setOps = [
+      { id: 'AuB', label: 'A ∪ B', title: 'A ∪ B — Union', law: 'SET UNION', desc: 'All elements in A, in B, or in both.', tip: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)', regs: [1,1,1,0] },
+      { id: 'AnB', label: 'A ∩ B', title: 'A ∩ B — Intersection', law: 'INTERSECTION', desc: 'Elements common to both A and B.', tip: 'Common part in the middle of the Venn diagram.', regs: [0,1,0,0] },
+      { id: 'A', label: 'A', title: 'Set A', law: 'BASIC SET', desc: 'All elements belonging to Set A.', tip: 'Includes both A-only and A ∩ B.', regs: [1,1,0,0] },
+      { id: 'B', label: 'B', title: 'Set B', law: 'BASIC SET', desc: 'All elements belonging to Set B.', tip: 'Includes both B-only and A ∩ B.', regs: [0,1,1,0] },
+      { id: 'Ap', label: "A'", title: "A' — Complement of A", law: 'COMPLEMENT', desc: 'Elements in ε that are NOT in A.', tip: "n(A') = n(ε) − n(A)", regs: [0,0,1,1] },
+      { id: 'Bp', label: "B'", title: "B' — Complement of B", law: 'COMPLEMENT', desc: 'Elements in ε that are NOT in B.', tip: "n(B') = n(ε) − n(B)", regs: [1,0,0,1] },
+      { id: 'AuBp', label: "A ∪ B'", title: "A ∪ B'", law: 'COMBINED', desc: 'Elements in A OR not in B.', tip: 'Everything except B-only.', regs: [1,1,0,1] },
+      { id: 'ApuB', label: "A' ∪ B", title: "A' ∪ B", law: 'COMBINED', desc: 'Elements not in A OR in B.', tip: 'Everything except A-only.', regs: [0,1,1,1] },
+      { id: 'AnBp', label: "A ∩ B'", title: "A ∩ B' (A only)", law: 'DIFFERENCE', desc: 'Elements in A and NOT in B.', tip: 'Same as A − B.', regs: [1,0,0,0] },
+      { id: 'ApnB', label: "A' ∩ B", title: "A' ∩ B (B only)", law: 'DIFFERENCE', desc: 'Elements in B and NOT in A.', tip: 'Same as B − A.', regs: [0,0,1,0] },
+      { id: 'AuB_p', label: "(A ∪ B)'", title: "(A ∪ B)' — Neither A nor B", law: "DE MORGAN'S LAW", desc: 'Elements in ε that are NOT in A and NOT in B.', tip: "De Morgan's Law: (A ∪ B)' = A' ∩ B'", regs: [0,0,0,1] },
+      { id: 'AnB_p', label: "(A ∩ B)'", title: "(A ∩ B)'", law: "DE MORGAN'S LAW", desc: 'Everything in ε except the intersection A ∩ B.', tip: "De Morgan's Law: (A ∩ B)' = A' ∪ B'", regs: [1,0,1,1] },
+      { id: 'ApnBp', label: "A' ∩ B'", title: "A' ∩ B'", law: "DE MORGAN'S LAW", desc: 'Outside A AND outside B.', tip: "Equal to (A ∪ B)'.", regs: [0,0,0,1] },
+      { id: 'ApuBp', label: "A' ∪ B'", title: "A' ∪ B'", law: "DE MORGAN'S LAW", desc: 'Not in A OR not in B.', tip: "Equal to (A ∩ B)'.", regs: [1,0,1,1] }
+    ];
+    let currentSetOp = 'AuB_p';
+
+    const setOpsGrid = document.getElementById('setOpsGrid');
+    setOpsGrid.innerHTML = setOps.map(op => `<button class="op-btn ${op.id === currentSetOp ? 'active' : ''}" data-op="${op.id}">${op.label}</button>`).join('');
+
+    function parseSet(str) {
+      return [...new Set(str.split(',').map(s => s.trim()).filter(Boolean))];
+    }
+
+    function updateSets() {
+      const U = parseSet(document.getElementById('setU').value);
+      const A = parseSet(document.getElementById('setA').value);
+      const B = parseSet(document.getElementById('setB').value);
+      const aOnly = A.filter(x => !B.includes(x));
+      const bOnly = B.filter(x => !A.includes(x));
+      const both = A.filter(x => B.includes(x));
+      const outside = U.filter(x => !A.includes(x) && !B.includes(x));
+
+      const op = setOps.find(o => o.id === currentSetOp);
+      const [rA, rAB, rB, rOut] = op.regs;
+
+      const shade = 'rgba(56, 189, 248, 0.34)';
+      const off = '#071020';
+      document.getElementById('regAOnly').setAttribute('fill', rA ? shade : off);
+      document.getElementById('regAB').setAttribute('fill', rAB ? shade : off);
+      document.getElementById('regBOnly').setAttribute('fill', rB ? shade : off);
+      document.getElementById('regOutside').setAttribute('fill', rOut ? 'rgba(56,189,248,0.22)' : '#0b1426');
+
+      document.getElementById('txtAOnly').textContent = aOnly.join(', ');
+      document.getElementById('txtAB').textContent = both.join(', ');
+      document.getElementById('txtBOnly').textContent = bOnly.join(', ');
+      document.getElementById('txtOutside').textContent = outside.length ? 'Outside: ' + outside.join(', ') : '';
+
+      const res = [
+        ...(rA ? aOnly : []),
+        ...(rAB ? both : []),
+        ...(rB ? bOnly : []),
+        ...(rOut ? outside : [])
+      ];
+
+      document.getElementById('vennBadge').textContent = op.label;
+      document.getElementById('vennCount').textContent = `n(${op.label}) = ${res.length}`;
+      document.getElementById('setLawTag').textContent = op.law;
+      document.getElementById('setExpTitle').textContent = op.title;
+      document.getElementById('setExpDesc').textContent = op.desc;
+      document.getElementById('setDetailPre').textContent = `ε = { ${U.join(', ')} }\nA = { ${A.join(', ')} }\nB = { ${B.join(', ')} }\nA ∪ B = { ${[...new Set([...A,...B])].join(', ')} }`;
+      document.getElementById('setResultBox').textContent = `${op.label} = { ${res.length ? res.join(', ') : '∅'} }`;
+      document.getElementById('setTipBox').textContent = 'Tip: ' + op.tip;
+    }
+
+    setOpsGrid.addEventListener('click', (e) => {
+      if (!e.target.matches('.op-btn')) return;
+      currentSetOp = e.target.dataset.op;
+      document.querySelectorAll('.op-btn').forEach(b => b.classList.toggle('active', b.dataset.op === currentSetOp));
+      updateSets();
+    });
+    document.getElementById('updateSetsBtn').addEventListener('click', updateSets);
+    document.getElementById('setPresets').addEventListener('click', (e) => {
+      if (!e.target.matches('.pill')) return;
+      document.querySelectorAll('#setPresets .pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      document.getElementById('setU').value = e.target.dataset.u;
+      document.getElementById('setA').value = e.target.dataset.a;
+      document.getElementById('setB').value = e.target.dataset.b;
+      updateSets();
+    });
+
+    // --- VOLUMES MODULE (Sketch shown ONLY on Calculate click) ---
+    const solids = [
+      { id: 'cube', name: 'ඝනකය (Cube)', vForm: 'V = a³', aForm: 'A = 6a²', fields: [{k:'a', l:'පැත්තක දිග (a)'}], calc: d => ({ v: d.a**3, a: 6*d.a**2 }) },
+      { id: 'cuboid', name: 'ඝනකාභය (Cuboid)', vForm: 'V = l × b × h', aForm: 'A = 2(lb + lh + bh)', fields: [{k:'l', l:'දිග (l)'},{k:'b', l:'පළල (b)'},{k:'h', l:'උස (h)'}], calc: d => ({ v: d.l*d.b*d.h, a: 2*(d.l*d.b + d.l*d.h + d.b*d.h) }) },
+      { id: 'cylinder', name: 'සිලින්ඩරය (Cylinder)', vForm: 'V = πr²h', aForm: 'A = 2πr² + 2πrh', fields: [{k:'r', l:'අරය (r)'},{k:'h', l:'උස (h)'}], calc: d => ({ v: Math.PI*d.r**2*d.h, a: 2*Math.PI*d.r*(d.r+d.h) }) },
+      { id: 'cone', name: 'කේතුව (Cone)', vForm: 'V = ⅓πr²h', aForm: 'A = πr² + πrl', fields: [{k:'r', l:'අරය (r)'},{k:'h', l:'උස (h)'}], calc: d => { const l = Math.hypot(d.r, d.h); return { v: (Math.PI*d.r**2*d.h)/3, a: Math.PI*d.r*(d.r+l) }; } },
+      { id: 'sphere', name: 'ගෝලය (Sphere)', vForm: 'V = ⁴⁄₃πr³', aForm: 'A = 4πr²', fields: [{k:'r', l:'අරය (r)'}], calc: d => ({ v: (4/3)*Math.PI*d.r**3, a: 4*Math.PI*d.r**2 }) },
+      { id: 'hemisphere', name: 'අර්ධ ගෝලය (Hemisphere)', vForm: 'V = ⅔πr³', aForm: 'A = 3πr²', fields: [{k:'r', l:'අරය (r)'}], calc: d => ({ v: (2/3)*Math.PI*d.r**3, a: 3*Math.PI*d.r**2 }) },
+      { id: 'prism', name: 'ත්‍රිකෝණාකාර ප්‍රිස්මය (Triangular Prism)', vForm: 'V = ½bh × l', aForm: 'A = bh + (b+c+d)l', fields: [{k:'b', l:'ආධාරකය (b)'},{k:'h', l:'ත්‍රිකෝණ උස (h)'},{k:'l', l:'දිග (l)'}], calc: d => { const s = Math.hypot(d.b/2, d.h); return { v: 0.5*d.b*d.h*d.l, a: d.b*d.h + (d.b + 2*s)*d.l }; } },
+      { id: 'pyramid', name: 'සමචතුරස්‍ර පිරමිඩය (Square Pyramid)', vForm: 'V = ⅓a²h', aForm: 'A = a² + 2al', fields: [{k:'a', l:'ආධාරක දිග (a)'},{k:'h', l:'ලම්බ උස (h)'}], calc: d => { const l = Math.hypot(d.a/2, d.h); return { v: (d.a**2*d.h)/3, a: d.a**2 + 2*d.a*l }; } }
+    ];
+
+    const solidSelect = document.getElementById('solidSelect');
+    const solidInputs = document.getElementById('solidInputs');
+    const solidCardsGrid = document.getElementById('solidCardsGrid');
+    const solidSketchPanel = document.getElementById('solidSketchPanel');
+    const solidSketchSvg = document.getElementById('solidSketchSvg');
+
+    solidSelect.innerHTML = solids.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+    solidCardsGrid.innerHTML = solids.map(s => `
+      <div class="solid-card">
+        <h3>${s.name}</h3>
+        <div class="formula-line"><span>පරිමාව (Volume)</span>${s.vForm}</div>
+        <div class="formula-line"><span>මුළු පෘෂ්ඨ වර්ගඵලය (Total Surface Area)</span>${s.aForm}</div>
+      </div>
+    `).join('');
+
+    function renderSolidInputs() {
+      const s = solids.find(x => x.id === solidSelect.value);
+      solidInputs.innerHTML = s.fields.map(f => `<div style="width:130px;"><label class="label">${f.l}</label><input type="number" class="s-in" data-k="${f.k}" value="7" step="any"/></div>`).join('');
+      solidSketchPanel.classList.remove('visible');
+    }
+
+    function buildSolidSketch(id, d) {
+      const stroke = '#38bdf8', fill = 'rgba(56,189,248,0.16)', lbl = '#e2e8f0';
+      switch (id) {
+        case 'cube':
+          return `
+            <polygon points="55,55 135,55 135,135 55,135" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <polygon points="85,28 165,28 135,55 55,55" fill="rgba(59,130,246,0.22)" stroke="${stroke}" stroke-width="2"/>
+            <polygon points="165,28 165,108 135,135 135,55" fill="rgba(56,189,248,0.1)" stroke="${stroke}" stroke-width="2"/>
+            <text x="95" y="154" fill="${lbl}" font-size="12" text-anchor="middle">a = ${d.a}</text>`;
+        case 'cuboid':
+          return `
+            <polygon points="40,65 140,65 140,132 40,132" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <polygon points="72,38 172,38 140,65 40,65" fill="rgba(59,130,246,0.22)" stroke="${stroke}" stroke-width="2"/>
+            <polygon points="172,38 172,105 140,132 140,65" fill="rgba(56,189,248,0.1)" stroke="${stroke}" stroke-width="2"/>
+            <text x="90" y="150" fill="${lbl}" font-size="12" text-anchor="middle">l = ${d.l}</text>
+            <text x="26" y="102" fill="${lbl}" font-size="12">h=${d.h}</text>
+            <text x="164" y="132" fill="${lbl}" font-size="12">b=${d.b}</text>`;
+        case 'cylinder':
+          return `
+            <ellipse cx="120" cy="42" rx="52" ry="16" fill="rgba(59,130,246,0.26)" stroke="${stroke}" stroke-width="2"/>
+            <path d="M68,42 L68,128 A52,16 0 0,0 172,128 L172,42" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <line x1="120" y1="42" x2="172" y2="42" stroke="#34d399" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="145" y="34" fill="#34d399" font-size="11">r=${d.r}</text>
+            <text x="182" y="90" fill="${lbl}" font-size="12">h=${d.h}</text>`;
+        case 'cone':
+          return `
+            <ellipse cx="120" cy="130" rx="56" ry="16" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <line x1="64" y1="130" x2="120" y2="28" stroke="${stroke}" stroke-width="2"/>
+            <line x1="176" y1="130" x2="120" y2="28" stroke="${stroke}" stroke-width="2"/>
+            <line x1="120" y1="28" x2="120" y2="130" stroke="#94a3b8" stroke-dasharray="4 3"/>
+            <line x1="120" y1="130" x2="176" y2="130" stroke="#34d399" stroke-width="1.8"/>
+            <text x="128" y="84" fill="${lbl}" font-size="12">h=${d.h}</text>
+            <text x="142" y="160" fill="#34d399" font-size="11">r=${d.r}</text>`;
+        case 'sphere':
+          return `
+            <circle cx="120" cy="86" r="54" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <ellipse cx="120" cy="86" rx="54" ry="16" fill="none" stroke="#60a5fa" stroke-dasharray="4 3"/>
+            <line x1="120" y1="86" x2="174" y2="86" stroke="#34d399" stroke-width="2"/>
+            <text x="140" y="78" fill="#34d399" font-size="12">r=${d.r}</text>`;
+        case 'hemisphere':
+          return `
+            <path d="M64,96 A56,56 0 0,0 176,96 Z" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <ellipse cx="120" cy="96" rx="56" ry="15" fill="rgba(59,130,246,0.22)" stroke="${stroke}" stroke-width="2"/>
+            <line x1="120" y1="96" x2="176" y2="96" stroke="#34d399" stroke-width="2"/>
+            <text x="138" y="88" fill="#34d399" font-size="12">r=${d.r}</text>`;
+        case 'prism':
+          return `
+            <polygon points="42,128 86,52 130,128" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <polygon points="86,52 152,32 196,108 130,128" fill="rgba(59,130,246,0.18)" stroke="${stroke}" stroke-width="2"/>
+            <text x="86" y="148" fill="${lbl}" font-size="12" text-anchor="middle">b=${d.b}, h=${d.h}</text>
+            <text x="176" y="64" fill="${lbl}" font-size="12">l=${d.l}</text>`;
+        case 'pyramid':
+          return `
+            <polygon points="52,122 128,142 192,114 116,96" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <polygon points="122,26 52,122 128,142" fill="rgba(56,189,248,0.22)" stroke="${stroke}" stroke-width="2"/>
+            <polygon points="122,26 128,142 192,114" fill="rgba(59,130,246,0.12)" stroke="${stroke}" stroke-width="2"/>
+            <line x1="122" y1="26" x2="122" y2="120" stroke="#94a3b8" stroke-dasharray="4 3"/>
+            <text x="128" y="80" fill="${lbl}" font-size="12">h=${d.h}</text>
+            <text x="120" y="162" fill="${lbl}" font-size="12" text-anchor="middle">a=${d.a}</text>`;
+      }
+    }
+
+    solidSelect.addEventListener('change', renderSolidInputs);
+    document.getElementById('calcSolidBtn').addEventListener('click', () => {
+      const s = solids.find(x => x.id === solidSelect.value);
+      const data = {};
+      solidInputs.querySelectorAll('.s-in').forEach(inp => data[inp.dataset.k] = parseFloat(inp.value) || 0);
+      const res = s.calc(data);
+
+      document.getElementById('solidSketchTitle').textContent = s.name + ' — Sketch';
+      document.getElementById('solidResult').textContent = `Volume = ${res.v.toFixed(2)} units³  |  Total Surface Area = ${res.a.toFixed(2)} units²`;
+      document.getElementById('solidDimsSummary').textContent =
+        Object.entries(data).map(([k, v]) => `${k} = ${v}`).join(' , ') + `  |  ${s.vForm}  |  ${s.aForm}`;
+      solidSketchSvg.innerHTML = buildSolidSketch(s.id, data);
+      solidSketchPanel.classList.add('visible');
+    });
+
+    // --- FORMULAS MODULE ---
+    const formulas = [
+      { cat: 'Algebra', title: 'Square of a Sum', expr: '(a + b)² = a² + 2ab + b²', note: 'Expand binomial bracket' },
+      { cat: 'Algebra', title: 'Square of a Difference', expr: '(a − b)² = a² − 2ab + b²', note: 'Notice the −2ab term' },
+      { cat: 'Algebra', title: 'Difference of Squares', expr: 'a² − b² = (a − b)(a + b)', note: 'Very common in O/L Paper 1' },
+      { cat: 'Algebra', title: 'Arithmetic Sequence (nth)', expr: 'Tₙ = a + (n − 1)d', note: 'a = first term, d = difference' },
+      { cat: 'Graphs', title: 'Straight Line Equation', expr: 'y = mx + c', note: 'm = gradient, c = y-intercept' },
+      { cat: 'Graphs', title: 'Gradient Formula', expr: 'm = (y₂ − y₁) / (x₂ − x₁)', note: 'Between two points' },
+      { cat: 'Graphs', title: 'Quadratic Equation', expr: 'y = ax² + bx + c', note: 'Curve (parabola); roots at y = 0' },
+      { cat: 'Graphs', title: 'Quadratic Roots Formula', expr: 'x = (−b ± √(b² − 4ac)) / 2a', note: 'Shortcut to find roots' },
+      { cat: 'Sets', title: 'Union Count Rule', expr: 'n(A ∪ B) = n(A) + n(B) − n(A ∩ B)', note: 'Avoid counting overlap twice' },
+      { cat: 'Sets', title: "De Morgan's Law 1", expr: "(A ∪ B)' = A' ∩ B'", note: 'Outside both A and B' },
+      { cat: 'Sets', title: "De Morgan's Law 2", expr: "(A ∩ B)' = A' ∪ B'", note: 'Everything except common part' },
+      { cat: 'Sets', title: 'Complement Rule', expr: "n(A') = n(ε) − n(A)", note: 'Elements NOT in set A' },
+      { cat: 'Geometry', title: 'Pythagoras Theorem', expr: 'a² + b² = c²', note: 'Right-angled triangle' },
+      { cat: 'Geometry', title: 'Area of a Circle', expr: 'A = πr²', note: 'r = radius' },
+      { cat: 'Trigonometry', title: 'SOH CAH TOA', expr: 'sin θ = O/H, cos θ = A/H, tan θ = O/A', note: 'Basic trig ratios' },
+      { cat: 'Commercial', title: 'Simple Interest', expr: 'I = (P × R × T) / 100', note: 'P = principal, R = rate, T = years' }
+    ];
+
+    const formulaGrid = document.getElementById('formulaGrid');
+    function renderFormulas(cat = 'All') {
+      const list = cat === 'All' ? formulas : formulas.filter(f => f.cat === cat);
+      formulaGrid.innerHTML = list.map(f => `
+        <div class="f-card">
+          <div class="f-head">
+            <span class="f-badge">${f.cat}</span>
+            <button class="copy-btn" data-copy="${f.expr}">Copy</button>
+          </div>
+          <div style="font-weight:700; font-size:15px;">${f.title}</div>
+          <div class="f-expr">${f.expr}</div>
+          <div style="font-size:12px; color:var(--text-muted);">${f.note}</div>
+        </div>
+      `).join('');
+    }
+    formulaGrid.addEventListener('click', (e) => {
+      if (!e.target.matches('.copy-btn')) return;
+      navigator.clipboard?.writeText(e.target.dataset.copy);
+      e.target.textContent = 'Copied!';
+      setTimeout(() => e.target.textContent = 'Copy', 1200);
+    });
+    document.getElementById('formulaFilters').addEventListener('click', (e) => {
+      if (!e.target.matches('.pill')) return;
+      document.querySelectorAll('#formulaFilters .pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      renderFormulas(e.target.dataset.cat);
+    });
+
+    // --- CALCULATOR MODULE ---
+    let calcStr = '', calcAns = 0, isDeg = true;
+    const cExprEl = document.getElementById('calcExpr');
+    const cOutEl = document.getElementById('calcOut');
+    const cHistEl = document.getElementById('calcHistory');
+    const history = [];
+
+    document.getElementById('degRadBtn').addEventListener('click', (e) => {
+      isDeg = !isDeg;
+      e.target.textContent = isDeg ? 'DEG' : 'RAD';
+    });
+
+    function evalCalc() {
+      if (!calcStr) return;
+      try {
+        const toRad = x => isDeg ? x * Math.PI / 180 : x;
+        let s = calcStr
+          .replace(/π/g, 'Math.PI')
+          .replace(/\be\b/g, 'Math.E')
+          .replace(/\^/g, '**')
+          .replace(/sqrt\(/g, 'Math.sqrt(')
+          .replace(/abs\(/g, 'Math.abs(')
+          .replace(/log\(/g, 'Math.log10(')
+          .replace(/ln\(/g, 'Math.log(')
+          .replace(/sin\(/g, 'Math.sin(toRad(')
+          .replace(/cos\(/g, 'Math.cos(toRad(')
+          .replace(/tan\(/g, 'Math.tan(toRad(');
+        while (s.split('(').length > s.split(')').length) s += ')';
+        const fn = new Function('toRad', `return (${s});`);
+        const val = fn(toRad);
+        if (!isFinite(val)) throw new Error();
+        const rounded = Math.round(val * 1e10) / 1e10;
+        calcAns = rounded;
+        cOutEl.textContent = rounded;
+        history.unshift({ q: calcStr, a: rounded });
+        if (history.length > 8) history.pop();
+        cHistEl.innerHTML = history.map(h => `<div class="hist-item" data-q="${h.q}"><span>${h.q}</span><strong>${h.a}</strong></div>`).join('');
+      } catch {
+        cOutEl.textContent = 'Error';
+      }
+    }
+
+    document.getElementById('calcKeys').addEventListener('click', (e) => {
+      if (!e.target.matches('.ckey')) return;
+      const val = e.target.dataset.val;
+      const act = e.target.dataset.action;
+      if (act === 'ac') { calcStr = ''; cOutEl.textContent = '0'; }
+      else if (act === 'del') { calcStr = calcStr.slice(0, -1); }
+      else if (act === 'ans') { calcStr += String(calcAns); }
+      else if (act === 'fact') {
+        const n = parseInt(calcStr || cOutEl.textContent, 10);
+        if (n >= 0 && n <= 170) { let r = 1; for (let i = 2; i <= n; i++) r *= i; calcStr = String(r); cOutEl.textContent = r; }
+      }
+      else if (act === 'eq') { evalCalc(); }
+      else if (val) { calcStr += val; }
+      cExprEl.textContent = calcStr || '0';
+    });
+    cHistEl.addEventListener('click', (e) => {
+      const item = e.target.closest('.hist-item');
+      if (!item) return;
+      calcStr = item.dataset.q;
+      cExprEl.textContent = calcStr;
+    });
+
+    // Init
+    updateSets();
+    renderSolidInputs();
+    renderFormulas();
+  </script>
+</body>
+</html>
